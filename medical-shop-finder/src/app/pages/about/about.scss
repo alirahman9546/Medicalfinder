@@ -1,0 +1,417 @@
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, rgba(0,120,215,0.1), rgba(49,195,255,0.1));
+  border-radius: 20px;
+  padding: 60px 40px;
+  margin-bottom: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shimmer 4s infinite;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 40px;
+
+    h1 {
+      font-size: 3.5rem;
+      color: var(--text-900, #1f2937);
+      margin: 0 0 20px 0;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0078d7, #31c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: var(--text-600, #4b5563);
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+
+    .stat-card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      min-width: 150px;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #0078d7;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: var(--text-600, #4b5563);
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* Mission Section */
+.mission-section {
+  margin-bottom: 80px;
+
+  .mission-content {
+    text-align: center;
+    margin-bottom: 50px;
+
+    h2 {
+      font-size: 2.5rem;
+      color: var(--text-900, #1f2937);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: var(--text-600, #4b5563);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  }
+
+  .mission-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+
+    .feature-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        color: var(--text-900, #1f2937);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      p {
+        color: var(--text-600, #4b5563);
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* Services Section */
+.services-section {
+  margin-bottom: 80px;
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-900, #1f2937);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+
+    .service-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--surface-200, #e5e7eb);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-icon {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        font-size: 1.6rem;
+        color: var(--text-900, #1f2937);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      p {
+        color: var(--text-600, #4b5563);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+          padding: 8px 0;
+          color: var(--text-600, #4b5563);
+          font-size: 1rem;
+          border-bottom: 1px solid var(--surface-200, #e5e7eb);
+
+          &:last-child {
+            border-bottom: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Why Choose Section */
+.why-choose-section {
+  margin-bottom: 80px;
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-900, #1f2937);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+
+    .reason-card {
+      background: linear-gradient(135deg, rgba(0,120,215,0.05), rgba(49,195,255,0.05));
+      padding: 40px 30px;
+      border-radius: 20px;
+      border: 1px solid var(--surface-200, #e5e7eb);
+      text-align: center;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .reason-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #0078d7;
+        margin-bottom: 20px;
+        opacity: 0.3;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        color: var(--text-900, #1f2937);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      p {
+        color: var(--text-600, #4b5563);
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* Health Tips Section */
+.health-tips-section {
+  margin-bottom: 80px;
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-900, #1f2937);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+
+    .tip-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-left: 4px solid #0078d7;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+      }
+
+      .tip-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      h3 {
+        font-size: 1.4rem;
+        color: var(--text-900, #1f2937);
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      p {
+        color: var(--text-600, #4b5563);
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* Contact Section */
+.contact-section {
+  margin-bottom: 40px;
+
+  h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--text-900, #1f2937);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+
+    .contact-card {
+      background: linear-gradient(135deg, #0078d7, #31c3ff);
+      color: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .contact-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      p {
+        font-size: 1.1rem;
+        margin: 0;
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 15px;
+  }
+
+  .about-hero {
+    padding: 40px 20px;
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero-stats {
+      gap: 20px;
+
+      .stat-card {
+        min-width: 120px;
+        padding: 20px 15px;
+      }
+    }
+  }
+
+  .mission-section .mission-features,
+  .services-section .services-grid,
+  .why-choose-section .reasons-grid,
+  .health-tips-section .tips-grid,
+  .contact-section .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .services-section .services-grid .service-card,
+  .mission-section .mission-features .feature-card {
+    padding: 30px 20px;
+  }
+}

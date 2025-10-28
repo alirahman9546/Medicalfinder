@@ -1,0 +1,20 @@
+<div class="login-container">  <!-- Outer div starts -->
+  <h2>Login</h2>
+  
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">  <!-- Form starts -->
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" name="username" [(ngModel)]="username" required placeholder="Enter username" />
+    </div>
+    
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" [(ngModel)]="password" required placeholder="Enter password" />
+    </div>
+    
+    <button type="submit" [disabled]="!loginForm.form.valid">Login</button>
+    
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>  <!-- Form ends here -->
+  
+</div>  <!-- Outer div ends here -->

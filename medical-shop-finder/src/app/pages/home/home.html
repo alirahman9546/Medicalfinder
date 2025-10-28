@@ -1,0 +1,188 @@
+<div class="splash" *ngIf="showSplash">
+  <div class="splash-inner">
+    <div class="splash-logo">🏥</div>
+    <div class="splash-title">Medical Finder</div>
+  </div>
+</div>
+
+<nav class="navbar" *ngIf="!showSplash">
+  <div class="nav-left">
+    <a routerLink="/home" class="logo">🏥 Medical Finder</a>
+  </div>
+  <div class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" (click)="toggleCart()">
+      🛒 Cart ({{ cartCount }})
+    </button>
+    <button (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- Medicine Detail View -->
+<div class="medicine-detail" *ngIf="selectedShop && !showSplash">
+  <div class="detail-header">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <div class="shop-header-content">
+      <div class="shop-image">
+        <img [src]="selectedShop.image" [alt]="selectedShop.name">
+      </div>
+      <div class="shop-info">
+        <h2>{{ selectedShop.name }}</h2>
+        <div class="shop-meta">
+          <span class="location">📍 {{ selectedShop.location }}</span>
+          <span class="phone">📞 {{ selectedShop.phone }}</span>
+          <div class="rating">
+            <span class="star">⭐</span>
+            <span>{{ selectedShop.rating }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="medicine-list">
+    <h3>Available Medicines</h3>
+    <div class="medicines-grid">
+      <div *ngFor="let medicine of selectedShop.medicines" class="medicine-card">
+        <div class="medicine-info">
+          <h4>{{ medicine.name }}</h4>
+          <span class="category">{{ medicine.category }}</span>
+          <p class="usage">{{ medicine.usage }}</p>
+        </div>
+        <div class="medicine-details">
+          <span class="price">{{ medicine.price }}</span>
+          <span class="stock">{{ medicine.stock }}</span>
+        </div>
+        <div class="medicine-actions">
+          <button class="btn add-cart" (click)="addToCart(medicine, selectedShop)">
+            🛒 Add to Cart
+          </button>
+          <button class="btn buy-now" (click)="buyNow(medicine, selectedShop)">
+            💳 Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Shop List View -->
+<div class="container" *ngIf="!selectedShop && !showSplash">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Find trusted medical shops near you</h1>
+        <p>Search by name and filter by location to quickly reach the right store. Get medicines delivered or pick up from nearby pharmacies.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">{{ medicalShops.length }}+</span>
+            <span class="stat-label">Medical Shops</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Medicines</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Available</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="floating-cards">
+          <div class="floating-card card-1">💊</div>
+          <div class="floating-card card-2">🏥</div>
+          <div class="floating-card card-3">⚕️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search by name..."
+      [(ngModel)]="searchText"
+    />
+
+    <select [(ngModel)]="selectedLocation">
+      <option value="">All Locations</option>
+      <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+    </select>
+  </div>
+
+  <div class="empty" *ngIf="filteredShops.length === 0">
+    <div class="empty-icon">🔎</div>
+    <h3>No shops found</h3>
+    <p>Try a different name or choose another location.</p>
+  </div>
+
+  <div class="cards" *ngIf="filteredShops.length > 0">
+    <div *ngFor="let shop of filteredShops" class="card" (click)="selectShop(shop)">
+      <div class="card-image">
+        <img [src]="shop.image" [alt]="shop.name" loading="lazy" (error)="$event.target.style.display='none'">
+        <div class="rating-badge">
+          <span class="star">⭐</span>
+          <span>{{ shop.rating }}</span>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="card-head">
+          <h3>{{ shop.name }}</h3>
+          <span class="badge">{{ shop.location }}</span>
+        </div>
+        <p class="muted">📞 {{ shop.phone }}</p>
+        <div class="card-actions">
+          <a class="btn primary" [href]="'tel:' + shop.phone" (click)="$event.stopPropagation()">Call</a>
+          <button class="btn secondary" (click)="selectShop(shop); $event.stopPropagation()">View Medicines</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping Cart Sidebar -->
+<div class="cart-sidebar" *ngIf="showCart && !showSplash">
+  <div class="cart-header">
+    <h3>🛒 Shopping Cart</h3>
+    <button class="close-cart" (click)="toggleCart()">✕</button>
+  </div>
+  
+  <div class="cart-items" *ngIf="cart.length > 0">
+    <div *ngFor="let item of cart; let i = index" class="cart-item">
+      <div class="item-info">
+        <h4>{{ item.name }}</h4>
+        <p class="shop-name">{{ item.shopName }}</p>
+        <p class="item-price">{{ item.price }} × {{ item.quantity }}</p>
+      </div>
+      <button class="remove-btn" (click)="removeFromCart(i)">🗑️</button>
+    </div>
+  </div>
+  
+  <div class="cart-empty" *ngIf="cart.length === 0">
+    <p>Your cart is empty</p>
+    <p>Add some medicines to get started!</p>
+  </div>
+  
+  <div class="cart-footer" *ngIf="cart.length > 0">
+    <div class="cart-total">
+      <strong>Total: ₹{{ getCartTotal() }}</strong>
+    </div>
+    <button class="checkout-btn">💳 Checkout</button>
+  </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" *ngIf="showCart && !showSplash" (click)="toggleCart()"></div>
+
+<footer class="app-footer" *ngIf="!showSplash">
+  <div class="foot-inner">
+    <span>🏥 Medical Finder</span>
+    <span>Made with care</span>
+  </div>
+</footer>
+
